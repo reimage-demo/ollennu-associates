@@ -3,7 +3,10 @@
   letter-spacing: 0.018em;
   --ink: #131f42;
   --navy: #111f45;
-  --citrus: #dfff55;
+  --action-bg: #284cca;
+  --action-ink: white;
+  --action-hover: #203fae;
+  --action-pressed: #193381;
   --paper: #ffffff;
   --muted: #465575;
   --line: #c7d3e8;
@@ -80,7 +83,7 @@ summary {
   --nav-surface: #111f45;
   --ink: #fff;
   --muted: #d7e4ff;
-  --link: #dfff55;
+  --link: #c8dcff;
   --line: #667ba6;
   background: var(--nav-surface);
   color: #fff;
@@ -129,6 +132,12 @@ summary {
 .site-header > .profile-links {
   margin-left: auto;
 }
+.site-header, .navigation-dialog, .hero, #cookie-settings {
+  --action-bg: white;
+  --action-ink: #18388f;
+  --action-hover: #e4edff;
+  --action-pressed: #cbdcff;
+}
 .button,
 .outline,
 .choices button {
@@ -139,8 +148,8 @@ summary {
   padding: 0.72rem 1.5rem;
   border: 0;
   border-radius: 999px;
-  background: var(--citrus);
-  color: #132442;
+  background: var(--action-bg);
+  color: var(--action-ink);
   font:
     750 0.9rem/1.2 var(--font-sans);
   text-decoration: none;
@@ -148,12 +157,12 @@ summary {
 }
 .button:is(:hover, :focus-visible),
 .choices button:is(:hover, :focus-visible) {
-  background: #c5ef43;
-  color: #132442;
+  background: var(--action-hover);
+  color: var(--action-ink);
 }
 .button:active,
 .choices button:active {
-  background: #b2dc38;
+  background: var(--action-pressed);
 }
 .outline {
   border: 1px solid #b4c8ff;
@@ -200,7 +209,7 @@ h1 {
   text-wrap: balance;
 }
 h1 .accent {
-  color: #e4ff72;
+  color: #ffffff;
 }
 .hero p {
   max-width: 525px;
@@ -226,7 +235,7 @@ h1 .accent {
   color: #f2f6ff;
 }
 .location:hover {
-  color: #e4ff72;
+  color: #ffffff;
 }
 .visit {
   margin-block: clamp(25px, 4vw, 60px);
@@ -315,11 +324,11 @@ address {
   margin-top: 20px;
 }
 .reviews a:hover {
-  color: var(--citrus);
+  color: #c8dcff;
 }
 .stars {
   letter-spacing: 0.14em;
-  color: var(--citrus);
+  color: #c8dcff;
 }
 blockquote {
   font-weight: 610;
@@ -475,12 +484,6 @@ form output {
 }
 #cookie-settings .choices {
   flex-shrink: 0;
-}
-.choices button {
-  background: #f0f4ff;
-}
-.choices button:hover {
-  background: #dbe5ff;
 }
 body:has(#cookie-settings:not([hidden])) {
   padding-bottom: 100px;
@@ -707,4 +710,4 @@ textarea {
   .actions { gap: 8px; }
   .actions > a { padding-inline: .75rem; }
 }
-#cookie-settings a:hover { color: var(--citrus); }
+#cookie-settings a:hover { color: #c8dcff; }

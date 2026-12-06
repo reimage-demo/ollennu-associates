@@ -18,10 +18,11 @@
     />
     <link rel="stylesheet" href="assets/fonts.css?v=b1948cbebcc4" />
     <link rel="stylesheet" href="navigation.css?v=e01500a83137" />
-    <link rel="stylesheet" href="styles.css?v=8c8bb7ad8929" />
+    <link rel="stylesheet" href="styles.css?v=64eccac847d6" />
     <script defer src="navigation.js?v=3bcec6dcfeaa"></script>
     <script defer src="config.js?v=a3c1596b3dfd"></script>
-    <script defer src="script.js?v=46e7c0d49ab8"></script>
+    <script defer src="script.js?v=d48148467814"></script>
+    <script type="module" src="assets/voice-input.js"></script>
   <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ollennu &amp; Associates, LLC">
@@ -96,7 +97,10 @@
               words. What has been happening? What outcome are you hoping for?
               Why does that matter to you or your family?
             </p>
-            <label for="narrative">Describe your situation</label>
+            <div class="story-label"><label for="narrative">Describe your situation</label>
+              <button type="button" id="voice-input" hidden aria-label="Voice to text" aria-controls="narrative" data-tip="Voice to text">
+                <svg class="mic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4m-4 0h8"/></svg><span class="stop-mark" aria-hidden="true"></span>
+              </button></div>
             <textarea
               id="narrative"
               name="summary"
@@ -105,9 +109,10 @@
               required
               aria-describedby="narrative-prompt narrative-limit"
             ></textarea>
+            <p id="voice-status" role="status" hidden></p>
             <small id="narrative-limit">Up to 3,000 characters.</small>
             <label
-              >What would you like help with?<select name="topic" required>
+              >What would you like help with?<span class="topic-field"><select name="topic" required>
                 <option value="">Select a topic</option>
                 <option>Divorce or separation</option>
                 <option>Custody or parenting time</option>
@@ -118,7 +123,7 @@
                 <option>Grandparents’ rights</option>
                 <option>Another family matter</option>
                 <option>Other legal services</option>
-              </select></label
+              </select></span></label
             >
             <button class="button" type="submit">
               Continue to contact information
@@ -133,6 +138,18 @@
                 autocomplete="name"
                 maxlength="100"
                 required
+            /></label>
+            <label
+              ><span id="email-label">Email address</span
+              ><input
+                type="email"
+                name="email"
+                autocomplete="email"
+                maxlength="254"
+            /></label>
+            <label
+              ><span id="phone-label">Phone number</span
+              ><input type="tel" name="phone" autocomplete="tel" maxlength="32"
             /></label>
             <fieldset class="contact-choice">
               <legend>How would you prefer to hear from us?</legend>
@@ -154,18 +171,6 @@
                 Phone call</label
               >
             </fieldset>
-            <label
-              ><span id="email-label">Email address</span
-              ><input
-                type="email"
-                name="email"
-                autocomplete="email"
-                maxlength="254"
-            /></label>
-            <label
-              ><span id="phone-label">Phone number</span
-              ><input type="tel" name="phone" autocomplete="tel" maxlength="32"
-            /></label>
             <div class="intake-actions">
               <button class="button" type="submit">Send my consultation request</button>
               <button type="button" id="story-back">Back to your story</button>

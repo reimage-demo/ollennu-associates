@@ -1,7 +1,7 @@
 :root {
   --font-sans: "Bricolage Grotesque", Arial, sans-serif;
   letter-spacing: 0.018em;
-  --ink: #131f42;
+  --ink: var(--navy);
   --navy: #111f45;
   --brand-gold: #f2c540;
   --action-bg: var(--brand-gold);
@@ -11,7 +11,9 @@
   --paper: #ffffff;
   --muted: #465575;
   --line: #c7d3e8;
-  --link: #2545c9;
+  --link: var(--navy);
+  --soft-surface: #f6f7fa;
+  --selected-surface: #e9ecf2;
   --margin: 20px;
   --section-space: 4rem;
   font-family: var(--font-sans);
@@ -81,10 +83,10 @@ summary {
 }
 .site-header,
 .navigation-dialog {
-  --nav-surface: #111f45;
+  --nav-surface: var(--navy);
   --ink: #fff;
   --muted: #d7e4ff;
-  --link: #c8dcff;
+  --link: var(--brand-gold);
   --line: #667ba6;
   background: var(--nav-surface);
   color: #fff;
@@ -135,7 +137,7 @@ summary {
 }
 #cookie-settings {
   --action-bg: white;
-  --action-ink: #18388f;
+  --action-ink: var(--navy);
   --action-hover: #e4edff;
   --action-pressed: #cbdcff;
 }
@@ -166,16 +168,16 @@ summary {
   background: var(--action-pressed);
 }
 .outline {
-  border: 1px solid #b4c8ff;
+  border: 1px solid #cdd3e0;
   background: transparent;
   color: white;
 }
 .outline:is(:hover, :focus-visible) {
-  background: #193cae;
+  background: #27365b;
   color: white;
 }
 .outline:active {
-  background: #193381;
+  background: #334364;
 }
 .site-header .phone {
   margin-left: 0;
@@ -186,7 +188,7 @@ summary {
 .hero {
   position: relative;
   isolation: isolate;
-  background: #284cca;
+  background: var(--navy);
   color: white;
   text-align: center;
   overflow: hidden;
@@ -242,7 +244,7 @@ h1 .accent {
   margin-block: clamp(25px, 4vw, 60px);
   padding: clamp(24px, 4vw, 58px);
   border-radius: 5px;
-  background: #e7eeff;
+  background: var(--soft-surface);
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 10%;
@@ -325,7 +327,7 @@ address {
   margin-top: 20px;
 }
 .reviews a:hover {
-  color: #c8dcff;
+  color: var(--brand-gold);
 }
 .stars {
   letter-spacing: 0.14em;
@@ -352,10 +354,10 @@ blockquote {
 }
 .slide-controls button:hover,
 .slide-controls button:focus-visible {
-  background: #334a92;
+  background: #27365b;
 }
 .slide-controls button:active {
-  background: #425fa7;
+  background: #334364;
 }
 .bio {
   align-items: center;
@@ -427,6 +429,64 @@ select {
   background: white;
   border-radius: 3px;
 }
+.topic-field {
+  position: relative;
+  color: var(--link);
+}
+.topic-field::after {
+  content: "";
+  position: absolute;
+  right: 1.15rem;
+  top: 50%;
+  width: .5rem;
+  height: .5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.topic-field select {
+  appearance: none;
+  min-height: 50px;
+  padding: .75rem 3rem .75rem 1rem;
+  background: var(--soft-surface);
+  color: var(--navy);
+  border-color: #7486a9;
+  border-radius: 4px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.topic-field select:is(:hover, :focus-visible) {
+  border-color: var(--link);
+  background: var(--selected-surface);
+}
+@media (hover: hover) and (pointer: fine) {
+  @supports (appearance: base-select) {
+    .topic-field select, .topic-field select::picker(select) {
+      appearance: base-select;
+    }
+    .topic-field select::picker-icon { display: none; }
+    .topic-field select::picker(select) {
+      margin-block: .25rem;
+      max-height: min(22rem, 60dvh);
+      overflow: auto;
+      font: 550 1rem/1.4 var(--font-sans);
+      color: var(--navy);
+      background: white;
+      border: 1px solid #7486a9;
+      border-radius: 4px;
+    }
+    .topic-field option { padding: .65rem 1rem; }
+    .topic-field option:is(:hover, :focus-visible, :checked) {
+      background: var(--selected-surface);
+      color: var(--link);
+    }
+  }
+}
+@media (forced-colors: active) {
+  .topic-field select { appearance: auto; }
+  .topic-field::after { display: none; }
+}
 form output {
   display: block;
   margin-top: 1rem;
@@ -438,7 +498,7 @@ form output {
   border-left: 3px solid #3e60e2;
 }
 .site-footer {
-  background: #eff4ff;
+  background: var(--soft-surface);
   border-top: 1px solid var(--line);
 }
 .footer-grid {
@@ -451,14 +511,14 @@ form output {
 .footer-brand img {
   width: 90px;
   height: auto;
-  background: #111f45;
+  background: var(--navy);
   padding: 6px;
 }
 .site-credit {
   white-space: nowrap;
 }
 .site-credit a:hover {
-  color: #1636ae;
+  color: var(--navy);
 }
 .footer-brand {
   font-size: 0.8rem;
@@ -470,7 +530,7 @@ form output {
   left: 50%;
   transform: translateX(-50%);
   width: min(1100px, calc(100% - 24px));
-  background: #152450;
+  background: var(--navy);
   color: white;
   display: flex;
   align-items: center;
@@ -704,10 +764,10 @@ textarea {
 .hero-byline img { width: 48px; height: 48px; }
 .hero-byline strong, .hero-byline .location { display: block; }
 .hero-byline .location { margin: 3px 0 0; }
-.intro h1, .practice-list h3, .visit h2, .portal-main h1 { color: #223fa8; }
+.intro h1, .practice-list h3, .visit h2, .portal-main h1 { color: var(--navy); }
 .button, .choices button { font-weight: 750; }
 .visit { border-radius: 12px; }
-#cookie-settings a:hover { color: #c8dcff; }
+#cookie-settings a:hover { color: var(--brand-gold); }
 
 
 #intake label[for="narrative"] { margin-bottom: .3rem; }
@@ -754,6 +814,26 @@ textarea {
     border-radius: 4px;
     cursor: pointer;
   }
-  #intake .contact-choice label:has(:checked) { background: #e7eeff; border-color: var(--link); }
+  #intake .contact-choice label:has(:checked) { background: var(--selected-surface); border-color: var(--link); }
   .contact-choice input { flex: none; width: 16px; height: 16px; margin: 0; }
 }
+
+.story-label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+#intake .story-label label { margin: 0; }
+#voice-input {
+  position: relative; display: grid; place-items: center; width: 44px; min-height: 44px;
+  border: 0; border-radius: 4px; background: transparent; color: var(--link);
+}
+#voice-input:is(:hover, :focus-visible) { background: var(--selected-surface); }
+#voice-input[data-active] { background: var(--navy); color: white; }
+#voice-input .stop-mark { display: none; width: 14px; height: 14px; background: currentColor; border-radius: 2px; }
+#voice-input[data-active] .mic { display: none; }
+#voice-input[data-active] .stop-mark { display: block; }
+#voice-input::after {
+  content: attr(data-tip); display: none; position: absolute; right: 0; bottom: calc(100% + .25rem);
+  padding: .35rem .6rem; background: var(--navy); color: white;
+  white-space: nowrap; border-radius: 4px; font-size: .85rem; pointer-events: none;
+}
+#voice-input:focus-visible::after { display: block; }
+@media (hover: hover) { #voice-input:hover::after { display: block; } }
+#voice-status { color: var(--muted); font-size: .9rem; margin: .35rem 0; }

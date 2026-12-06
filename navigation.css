@@ -145,7 +145,7 @@
   min-height: 58px;
   padding-block: 0.55rem;
   font:
-    600 1.3125rem/1.35 "DM Sans",
+    600 1.3125rem/1.35 "Geist",
     sans-serif;
   overflow-wrap: anywhere;
   text-decoration: none;
@@ -319,7 +319,7 @@
   gap: 0.3em;
   color: var(--muted);
   font:
-    400 0.8rem/1.5 "DM Sans",
+    400 0.8rem/1.5 "Geist",
     sans-serif;
 }
 .site-credit a {

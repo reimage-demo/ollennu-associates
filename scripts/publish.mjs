@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { rm, cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 const files = (await readdir(".")).filter(
   (file) =>
     /\.html$/.test(file) ||
@@ -14,6 +14,7 @@ const files = (await readdir(".")).filter(
     ].includes(file),
 );
 await mkdir("dist/thank-you", { recursive: true });
+await rm("dist/assets", {recursive:true, force:true});
 for (const file of files) await cp(file, "dist/" + file, { recursive: true });
 const homepage = await readFile("index.html", "utf8");
 const common = [

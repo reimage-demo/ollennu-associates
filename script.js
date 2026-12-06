@@ -71,15 +71,58 @@ addEventListener("hashchange", followLegacy);
 const intake = document.querySelector("#intake");
 if (intake) {
   const token = crypto.randomUUID();
-  const narrative = intake.elements.summary;
-  narrative.addEventListener("input", () => {
-    narrative.setCustomValidity(narrative.value && !narrative.value.trim() ? "Describe your situation in a few words." : "");
-  });
+  const story = document.querySelector("#story-step");
+  const contact = document.querySelector("#contact-step");
+  const back = document.querySelector("#story-back");
+  const status = intake.querySelector("output");
+  const { summary, email, phone, preferredContact } = intake.elements;
+  intake.noValidate = true;
+  intake.hidden = false;
+
+  function updateContactFields() {
+    const byEmail = preferredContact.value === "email";
+    email.required = byEmail;
+    phone.required = !!preferredContact.value && !byEmail;
+    document.querySelector("#email-label").textContent = byEmail
+      ? "Email address"
+      : "Email address (optional)";
+    document.querySelector("#phone-label").textContent = phone.required
+      ? "Phone number"
+      : "Phone number (optional)";
+    phone.setCustomValidity(
+      (phone.value && !/^[+0-9().\s-]+$/.test(phone.value)) ||
+        (phone.value && phone.value.replace(/\D/g, "").length < 7)
+        ? "Enter a phone number with its area code."
+        : "",
+    );
+  }
+  contact.addEventListener("input", updateContactFields);
+  updateContactFields();
+
+  function showContact(open) {
+    story.hidden = open;
+    contact.hidden = !open;
+    status.textContent = "";
+    (open ? contact : story).querySelector("h2").focus();
+  }
+  back.addEventListener("click", () => showContact(false));
   intake.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const submit = intake.querySelector('button[type="submit"]'),
-      status = intake.querySelector("output");
-    submit.disabled = true;
+    summary.setCustomValidity(
+      summary.value.trim() ? "" : "Describe your situation in a few words.",
+    );
+    const active = contact.hidden ? story : contact;
+    if (active === contact) updateContactFields();
+    for (const control of active.querySelectorAll("input,select,textarea")) {
+      if (!control.reportValidity()) return;
+    }
+    if (active === story) {
+      showContact(true);
+      return;
+    }
+    const submit = contact.querySelector('[type="submit"]');
+    if (submit.disabled) return;
+    submit.disabled = back.disabled = true;
     status.textContent = "Sending your request…";
     try {
       const response = await fetch(window.OLLENNU_API + "/consultations", {
@@ -96,7 +139,7 @@ if (intake) {
     } catch {
       status.textContent =
         "Your request could not be confirmed. Please try again.";
-      submit.disabled = false;
+      submit.disabled = back.disabled = false;
     }
   });
 }

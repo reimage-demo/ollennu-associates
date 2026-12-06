@@ -18,10 +18,10 @@
     />
     <link rel="stylesheet" href="assets/fonts.css?v=b1948cbebcc4" />
     <link rel="stylesheet" href="navigation.css?v=e01500a83137" />
-    <link rel="stylesheet" href="styles.css?v=90e3160245cb" />
+    <link rel="stylesheet" href="styles.css?v=5326c4b8afca" />
     <script defer src="navigation.js?v=3bcec6dcfeaa"></script>
     <script defer src="config.js?v=a3c1596b3dfd"></script>
-    <script defer src="script.js?v=903d605f0ecd"></script>
+    <script defer src="script.js?v=5c36e339c6cb"></script>
   <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ollennu &amp; Associates, LLC">
@@ -81,63 +81,98 @@
         </p>
       </section>
       <section class="wrap form-grid">
-        <form id="intake">
-          <p class="demo">
-            Re Image demonstration. Use fictional names, contact details and
-            circumstances here. For a real consultation, call
-            <a href="tel:+18602182122">(860) 218-2122</a>.
-          </p>
-          <label for="narrative">Your story</label>
-          <p class="narrative-prompt" id="narrative-prompt">
-            What has been happening? What outcome are you hoping for? Why does
-            that matter to you or your family?
-          </p>
-          <textarea
-            id="narrative"
-            name="summary"
-            rows="7"
-            maxlength="3000"
-            required
-            aria-describedby="narrative-prompt narrative-limit"
-          ></textarea>
-          <small id="narrative-limit">Up to 3,000 characters.</small>
-          <label
-            >What would you like help with?<select name="topic" required>
-              <option value="">Select a topic</option>
-              <option>Divorce or separation</option>
-              <option>Custody or parenting time</option>
-              <option>Child support</option>
-              <option>Alimony</option>
-              <option>Property division</option>
-              <option>Child protection</option>
-              <option>Grandparents’ rights</option>
-              <option>Another family matter</option>
-              <option>Other legal services</option>
-            </select></label
-          >
-          <label
-            >Full name<input
-              name="name"
-              autocomplete="name"
-              maxlength="100"
-              required /></label
-          ><label
-            >Email address<input
-              type="email"
-              name="email"
-              autocomplete="email"
-              maxlength="254"
-              required /></label
-          ><label
-            >Phone number (optional)<input
-              type="tel"
-              name="phone"
-              maxlength="32"
-              autocomplete="tel"
-          /></label>
-          <button class="button" type="submit">
-            Send my consultation request
-          </button>
+        <noscript
+          ><p>
+            Call <a href="tel:+18602182122">(860) 218-2122</a> to request a
+            consultation, or enable JavaScript to use this form.
+          </p></noscript
+        >
+        <form id="intake" method="post" hidden>
+          <section id="story-step" aria-labelledby="story-heading">
+            <p class="step-count">Step 1 of 2</p>
+            <h2 id="story-heading" tabindex="-1">Your story</h2>
+            <p id="narrative-prompt">
+              A narrative is a short account of your situation in your own
+              words. What has been happening? What outcome are you hoping for?
+              Why does that matter to you or your family?
+            </p>
+            <label for="narrative">Describe your situation</label>
+            <textarea
+              id="narrative"
+              name="summary"
+              rows="7"
+              maxlength="3000"
+              required
+              aria-describedby="narrative-prompt narrative-limit"
+            ></textarea>
+            <small id="narrative-limit">Up to 3,000 characters.</small>
+            <label
+              >What would you like help with?<select name="topic" required>
+                <option value="">Select a topic</option>
+                <option>Divorce or separation</option>
+                <option>Custody or parenting time</option>
+                <option>Child support</option>
+                <option>Alimony</option>
+                <option>Property division</option>
+                <option>Child protection</option>
+                <option>Grandparents’ rights</option>
+                <option>Another family matter</option>
+                <option>Other legal services</option>
+              </select></label
+            >
+            <button class="button" type="submit">
+              Continue to contact information
+            </button>
+          </section>
+          <section id="contact-step" hidden aria-labelledby="contact-heading">
+            <p class="step-count">Step 2 of 2</p>
+            <h2 id="contact-heading" tabindex="-1">Contact information</h2>
+            <label
+              >Full name<input
+                name="name"
+                autocomplete="name"
+                maxlength="100"
+                required
+            /></label>
+            <fieldset class="contact-choice">
+              <legend>How would you prefer to hear from us?</legend>
+              <label
+                ><input
+                  type="radio"
+                  name="preferredContact"
+                  value="email"
+                  required
+                />
+                Email</label
+              >
+              <label
+                ><input type="radio" name="preferredContact" value="text" />
+                Text</label
+              >
+              <label
+                ><input type="radio" name="preferredContact" value="phone" />
+                Phone call</label
+              >
+            </fieldset>
+            <label
+              ><span id="email-label">Email address</span
+              ><input
+                type="email"
+                name="email"
+                autocomplete="email"
+                maxlength="254"
+            /></label>
+            <label
+              ><span id="phone-label">Phone number</span
+              ><input type="tel" name="phone" autocomplete="tel" maxlength="32"
+            /></label>
+            <div class="intake-actions">
+              <button type="button" id="story-back">Back to your story</button
+              ><button class="button" type="submit">
+                Send my consultation request
+              </button>
+            </div>
+          </section>
           <output aria-live="polite"></output>
         </form>
         <aside>

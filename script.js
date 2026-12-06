@@ -7,7 +7,7 @@ for (const control of document.querySelectorAll("[data-step]")) {
       (current + Number(control.dataset.step) + slides.length) % slides.length;
     slides[current].hidden = false;
     document.querySelector("#counter").textContent =
-      current + 1 + " / " + slides.length;
+      current + 1 + " of " + slides.length;
   };
 }
 const banner = document.querySelector("#cookie-settings");

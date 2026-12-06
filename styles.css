@@ -341,23 +341,49 @@ blockquote {
   margin: 1.1rem 0 1.4rem;
 }
 .slide-controls {
-  margin-top: 22px;
+  margin-top: 24px;
   justify-content: flex-start;
+  gap: 12px;
 }
 .slide-controls button {
-  width: 44px;
-  height: 44px;
-  border: 1px solid #a7bbff;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #98a3bb;
+  border-radius: 50%;
   background: transparent;
   color: white;
-  font-size: 1.6rem;
 }
-.slide-controls button:hover,
-.slide-controls button:focus-visible {
-  background: #27365b;
+.slide-controls svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.slide-controls #counter {
+  min-width: 4ch;
+  text-align: center;
+  color: #e1e5ee;
+  font: 600 .95rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.slide-controls button:is(:hover, :focus-visible) {
+  background: var(--brand-gold);
+  border-color: var(--brand-gold);
+  color: var(--navy);
 }
 .slide-controls button:active {
-  background: #334364;
+  background: var(--action-pressed);
+  border-color: var(--action-pressed);
+  color: var(--navy);
 }
 .bio {
   align-items: center;

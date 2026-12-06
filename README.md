@@ -14,6 +14,6 @@ The production frontend configuration is public. The development preview overrid
 
 ## Content and design
 
-The original site inventory, source URLs, Google profile notes and review excerpts are in research/. The demo uses cobalt, navy and white with the logo’s sampled gold (#F2C540) for accents, with locally hosted Bricolage Grotesque with positive letter spacing throughout. Primary actions follow the specific pill-button instructions in design.md. The demo requests no search indexing while the original business site remains online.
+The original site inventory, source URLs, Google profile notes and review excerpts are in research/. The demo uses the header blue (#111F45) and white with the logo’s sampled gold (#F2C540) for accents, with locally hosted Bricolage Grotesque with positive letter spacing throughout. Primary actions follow the specific pill-button instructions in design.md. The demo requests no search indexing while the original business site remains online.
 
 The contact page shows the office hours published on the original site. Google displays 24-hour availability. The footer's email link and legacy policy contact agree on jeremiah.ollennu@ctlawprime.com. The original site also displays a Gmail address. Both are documented in the inventory.

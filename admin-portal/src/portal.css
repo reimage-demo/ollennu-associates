@@ -42,11 +42,11 @@
 }
 .record:hover,
 .record[aria-pressed="true"] {
-  background: #dbe6ff;
+  background: var(--selected-surface);
 }
 .detail {
   padding: 25px;
-  background: #e7eeff;
+  background: var(--soft-surface);
   overflow-wrap: anywhere;
 }
 .detail h2 {

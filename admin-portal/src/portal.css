@@ -62,3 +62,5 @@
     gap: 8px;
   }
 }
+
+.narrative-text { white-space: pre-wrap; }

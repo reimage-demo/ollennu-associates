@@ -49,20 +49,21 @@ router.route({
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email) ||
       (input.phone !== undefined &&
         (typeof input.phone !== "string" || input.phone.length > 32)) ||
-      (input.summary !== undefined &&
-        (typeof input.summary !== "string" || input.summary.length > 500)) ||
+      typeof input.summary !== "string" ||
+      !input.summary.trim() ||
+      input.summary.length > 3000 ||
       !topics.includes(input.topic) ||
       typeof input.token !== "string" ||
       !/^[a-f0-9-]{36}$/i.test(input.token)
     )
-      return respond({ error: "Check your name, email and topic." }, 400);
+      return respond({ error: "Check your story, name, email and topic." }, 400);
     const id = await ctx.runMutation(internal.requests.submit, {
       token: input.token,
       name: input.name.trim(),
       email: input.email.trim(),
       topic: input.topic,
       phone: input.phone?.trim() || "",
-      summary: input.summary?.trim() || "",
+      summary: input.summary.trim(),
     });
     return respond({ receipt: id });
   }),

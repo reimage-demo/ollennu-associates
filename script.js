@@ -70,7 +70,11 @@ followLegacy();
 addEventListener("hashchange", followLegacy);
 const intake = document.querySelector("#intake");
 if (intake) {
-  let token = crypto.randomUUID();
+  const token = crypto.randomUUID();
+  const narrative = intake.elements.summary;
+  narrative.addEventListener("input", () => {
+    narrative.setCustomValidity(narrative.value && !narrative.value.trim() ? "Describe your situation in a few words." : "");
+  });
   intake.addEventListener("submit", async (event) => {
     event.preventDefault();
     const submit = intake.querySelector('button[type="submit"]'),

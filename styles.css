@@ -707,8 +707,13 @@ textarea {
 .intro h1, .practice-list h3, .visit h2, .portal-main h1 { color: #223fa8; }
 .button, .choices button { font-weight: 750; }
 .visit { border-radius: 12px; }
-@media (min-width: 371px) and (max-width: 410px) {
-  .actions { gap: 8px; }
-  .actions > a { padding-inline: .75rem; }
-}
 #cookie-settings a:hover { color: #c8dcff; }
+
+
+#intake label[for="narrative"] { margin-bottom: .3rem; }
+.narrative-prompt { margin: 0 0 .65rem; }
+#narrative-limit { display: block; color: var(--muted); }
+@media (max-width: 760px) {
+  .hero .actions { flex-direction: column; gap: .5rem; }
+  .hero .actions .outline { border-color: transparent; }
+}

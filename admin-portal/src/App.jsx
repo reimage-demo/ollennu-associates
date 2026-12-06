@@ -139,7 +139,12 @@ function Inbox() {
                 </>
               )}
             </p>
-            {record.summary && <p>{record.summary}</p>}
+            {record.summary && (
+              <section aria-label="Client narrative">
+                <h3>Client narrative</h3>
+                <p className="narrative-text">{record.summary}</p>
+              </section>
+            )}
             <p>
               Reference
               <br />

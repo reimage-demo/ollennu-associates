@@ -7,10 +7,10 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="robots" content="noindex,follow" />
-    <title>Request a free consultation | Ollennu &amp; Associates</title>
+    <title>Tell us about your case | Ollennu &amp; Associates</title>
     <meta
       name="description"
-      content="Start a family law consultation request."
+      content="Describe your situation, the outcome you want and what matters most to you to start a free consultation request."
     />
     <link
       rel="canonical"
@@ -51,28 +51,56 @@
         ><a href="contact.html">Contact</a
         ><a href="about.html#interviews">The Right Attorney</a
         ><a class="button mobile-action" href="consultation.html"
-          >Request a consultation</a
+          >Tell us about your case</a
         >
       </nav>
       <a class="phone button" href="consultation.html"
-        >Request a consultation</a
+        >Tell us about your case</a
       >
     </header>
     <main id="main">
       <section class="intro wrap">
-        <h1>Request a consultation</h1>
+        <h1>Tell us about your case</h1>
         <p>
-          Choose the topic you would like to discuss. Your first consultation is
-          free.
+          Start your free consultation request by telling us, in your own words,
+          what brings you here.
         </p>
       </section>
       <section class="wrap form-grid">
         <form id="intake">
           <p class="demo">
-            Re Image demonstration. Use fictional contact details here. For a
-            real consultation, call
+            Re Image demonstration. Use fictional names, contact details and
+            circumstances here. For a real consultation, call
             <a href="tel:+18602182122">(860) 218-2122</a>.
           </p>
+          <label for="narrative">Your story</label>
+          <p class="narrative-prompt" id="narrative-prompt">
+            What has been happening? What outcome are you hoping for? Why does
+            that matter to you or your family?
+          </p>
+          <textarea
+            id="narrative"
+            name="summary"
+            rows="7"
+            maxlength="3000"
+            required
+            aria-describedby="narrative-prompt narrative-limit"
+          ></textarea>
+          <small id="narrative-limit">Up to 3,000 characters.</small>
+          <label
+            >What would you like help with?<select name="topic" required>
+              <option value="">Select a topic</option>
+              <option>Divorce or separation</option>
+              <option>Custody or parenting time</option>
+              <option>Child support</option>
+              <option>Alimony</option>
+              <option>Property division</option>
+              <option>Child protection</option>
+              <option>Grandparents’ rights</option>
+              <option>Another family matter</option>
+              <option>Other legal services</option>
+            </select></label
+          >
           <label
             >Full name<input
               name="name"
@@ -91,29 +119,12 @@
               type="tel"
               name="phone"
               maxlength="32"
-              autocomplete="tel" /></label
-          ><label
-            >What would you like help with?<select name="topic" required>
-              <option value="">Select a topic</option>
-              <option>Divorce or separation</option>
-              <option>Custody or parenting time</option>
-              <option>Child support</option>
-              <option>Alimony</option>
-              <option>Property division</option>
-              <option>Child protection</option>
-              <option>Grandparents’ rights</option>
-              <option>Another family matter</option>
-              <option>Other legal services</option>
-            </select></label
-          ><label
-            >What would you like to discuss? (optional)<textarea
-              name="summary"
-              rows="3"
-              maxlength="500"
-              placeholder="Use a fictional situation for this demo."
-            ></textarea></label
-          ><button class="button" type="submit">Submit request</button
-          ><output aria-live="polite"></output>
+              autocomplete="tel"
+          /></label>
+          <button class="button" type="submit">
+            Send my consultation request
+          </button>
+          <output aria-live="polite"></output>
         </form>
         <aside>
           <h2>Your first conversation</h2>
@@ -122,7 +133,8 @@
             outline fees for the services you need.
           </p>
           <p>
-            Please save case details and documents for your conversation with
+            A brief overview is enough. Save documents, identifying details
+            about children and account numbers for a private conversation with
             the firm.
           </p>
         </aside>
@@ -136,14 +148,26 @@
             <ul>
               <li><a href="about.html">Our promise & attorney</a></li>
               <li><a href="index.html#reviews">Client reviews</a></li>
-              <li><a href="contact.html">Portland, CT office &amp; directions</a></li>
+              <li>
+                <a href="contact.html">Portland, CT office &amp; directions</a>
+              </li>
             </ul>
           </section>
           <section>
             <h2>Practice areas</h2>
             <ul>
               <li><a href="services.html#family">Family law & mediation</a></li>
-              <li><a href="divorce-mediation.html">Divorce mediation</a></li><li><a href="child-custody.html">Child custody &amp; parenting plans</a></li><li><a href="child-support-alimony.html">Child support &amp; alimony</a></li>
+              <li><a href="divorce-mediation.html">Divorce mediation</a></li>
+              <li>
+                <a href="child-custody.html"
+                  >Child custody &amp; parenting plans</a
+                >
+              </li>
+              <li>
+                <a href="child-support-alimony.html"
+                  >Child support &amp; alimony</a
+                >
+              </li>
               <li><a href="services.html#injury">Personal injury</a></li>
               <li><a href="services.html#property">Real estate</a></li>
               <li>
@@ -156,7 +180,7 @@
             <ul>
               <li><a href="faq.html">Frequently asked questions</a></li>
               <li><a href="about.html#interviews">Attorney interviews</a></li>
-              <li><a href="consultation.html">Request a consultation</a></li>
+              <li><a href="consultation.html">Tell us about your case</a></li>
             </ul>
           </section>
           <section>

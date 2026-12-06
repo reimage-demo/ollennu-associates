@@ -3,6 +3,8 @@ import { useConvexAuth, useQuery, useMutation } from "convex/react";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { api } from "../../convex/_generated/api";
 
+import StatusSelect from "./StatusSelect";
+
 function SignIn() {
   const { signIn } = useAuthActions();
   const [message, setMessage] = useState("");
@@ -47,148 +49,77 @@ function SignIn() {
   );
 }
 const states = ["New", "Contacted", "Closed"];
-function Inbox() {
-  const rows = useQuery(api.requests.inbox);
+const contactMethods = { email: ["Email", "mailto:"], text: ["Text", "sms:"], phone: ["Phone call", "tel:"] };
+
+function ConsultationDetail({ record, back }) {
   const change = useMutation(api.requests.change);
-  const [search, setSearch] = useState(""),
-    [filter, setFilter] = useState("All"),
-    [id, select] = useState(null),
-    [feedback, setFeedback] = useState(""),
-    [busy, setBusy] = useState(false);
-  const filtered = rows?.filter(
-    (r) =>
-      (filter === "All" || filter === r.status) &&
-      [r.name, r.topic, r.email, r._id].some((v) =>
-        v.toLowerCase().includes(search.trim().toLowerCase()),
-      ),
-  );
-  const record = rows?.find((r) => r._id === id);
-  async function update(e) {
-    e.preventDefault();
-    const status = new FormData(e.currentTarget).get("status");
-    setBusy(true);
-    setFeedback("Saving…");
+  const [status, setStatus] = useState(record.status);
+  const [feedback, setFeedback] = useState("");
+  const [saving, setSaving] = useState(false);
+  const method = contactMethods[record.preferredContact];
+  const address = record.preferredContact === "email" ? record.email : record.phone;
+  async function save(event) {
+    event.preventDefault();
+    setSaving(true);
+    setFeedback("");
     try {
       await change({ id: record._id, status });
       setFeedback("Status saved.");
     } catch {
       setFeedback("Could not save. Please try again.");
     } finally {
-      setBusy(false);
+      setSaving(false);
     }
   }
-  return (
-    <>
-      <h1>Consultation requests</h1>
-      <div className="filters">
-        <label>
-          Search requests
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Name, email, topic or reference"
-          />
-        </label>
-        <label>
-          Filter by status
-          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-            {["All", ...states].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <div className="inbox">
-        <section aria-label="Requests">
-          {!rows ? (
-            <p>Loading requests…</p>
-          ) : filtered.length === 0 ? (
-            <p>No matching requests.</p>
-          ) : (
-            filtered.map((r) => (
-              <button
-                key={r._id}
-                className="record"
-                aria-pressed={r._id === id}
-                onClick={() => {
-                  select(r._id);
-                  setFeedback("");
-                }}
-              >
-                <strong>{r.name}</strong>
-                <span>{r.topic}</span>
-                <small>
-                  {new Date(r._creationTime).toLocaleDateString()} · {r.status}
-                </small>
-              </button>
-            ))
-          )}
-        </section>
-        {record ? (
-          <section className="detail">
-            <h2>{record.name}</h2>
-            <p>
-              {record.topic}
-              <br />
-              {record.preferredContact && (
-                <>
-                  <strong>Preferred contact</strong> ·{" "}
-                  {
-                    { email: "Email", text: "Text", phone: "Phone call" }[
-                      record.preferredContact
-                    ]
-                  }
-                  <br />
-                </>
-              )}
-              {record.email && (
-                <a href={"mailto:" + record.email}>{record.email}</a>
-              )}
-              {record.phone && (
-                <>
-                  <br />
-                  {record.phone}
-                </>
-              )}
-            </p>
-            {record.summary && (
-              <section aria-label="Client narrative">
-                <h3>Client narrative</h3>
-                <p className="narrative-text">{record.summary}</p>
-              </section>
-            )}
-            <p>
-              Reference
-              <br />
-              <code>{record._id}</code>
-            </p>
-            <form onSubmit={update}>
-              <label>
-                Status
-                <select
-                  key={record._id + record.status}
-                  name="status"
-                  aria-label="Status"
-                  defaultValue={record.status}
-                >
-                  {states.map((s) => (
-                    <option key={s}>{s}</option>
-                  ))}
-                </select>
-              </label>
-              <button className="button" disabled={busy}>
-                Save status
-              </button>
-              <output aria-live="polite">{feedback}</output>
-            </form>
-          </section>
-        ) : (
-          <p>Select a request to see its details.</p>
-        )}
-      </div>
-    </>
-  );
+  return <section className="detail">
+    <button className="ghost back-list" onClick={back}>Back to consultations</button>
+    <h2>{record.name}</h2>
+    <p className="topic-name">{record.topic}</p>
+    <h3>Client narrative</h3>
+    <p className="narrative-text">{record.summary || "No narrative provided."}</p>
+    <h3>Contact information</h3>
+    <dl>
+      <dt>Preferred contact</dt><dd>{method?.[0] || "Unspecified"}</dd>
+      <dt>Email</dt><dd>{record.email ? <a href={"mailto:" + record.email}>{record.email}</a> : "Not provided"}</dd>
+      <dt>Phone</dt><dd>{record.phone ? <a href={"tel:" + record.phone}>{record.phone}</a> : "Not provided"}</dd>
+      <dt>Received</dt><dd>{new Date(record._creationTime).toLocaleString()}</dd>
+      <dt>Reference</dt><dd>{record._id}</dd>
+    </dl>
+    {method && address && <a className="ghost contact-action" href={method[1] + address}>{({email:"Email client",text:"Text client",phone:"Call client"})[record.preferredContact]}</a>}
+    <form className="status-form" onSubmit={save}>
+      <StatusSelect label="Consultation status" value={status} onChange={value => { setStatus(value); setFeedback(""); }} options={states}/>
+      <button className="button" disabled={saving || status === record.status}>{saving ? "Saving…" : "Save status"}</button>
+      <output aria-live="polite">{feedback}</output>
+    </form>
+  </section>;
+}
+function Inbox() {
+  const rows = useQuery(api.requests.inbox);
+  const [search,setSearch] = useState("");
+  const [filter,setFilter] = useState("All statuses");
+  const [id,select] = useState(null);
+  const needle = search.trim().toLowerCase();
+  const filtered = rows?.filter(r => (filter === "All statuses" || filter === r.status) &&
+    [r.name,r.email,r.phone,r.topic,r._id].some(value => value?.toLowerCase().includes(needle)));
+  const record = filtered?.find(r => r._id === id);
+  return <section id="consultations">
+    <h1>Consultations</h1>
+    <div className="filters">
+      <label>Search consultations<input type="search" value={search} placeholder="Name, email, phone, topic or reference" onChange={e=>setSearch(e.target.value)}/></label>
+      <StatusSelect label="Filter by status" options={["All statuses",...states]} value={filter} onChange={setFilter}/>
+    </div>
+    <div className="inbox" data-detail={Boolean(record)}>
+      <section className="queue" aria-label="Consultation list">
+        <h2>Consultation requests {filtered && <span>{filtered.length}</span>}</h2>
+        {!filtered ? <p>Loading consultations…</p> : !filtered.length ? <p>No consultations found.</p> : filtered.map(r =>
+          <button className="record" key={r._id} aria-pressed={r._id === id} onClick={()=>select(r._id)}>
+            <strong>{r.name}</strong><span className="status-pill">{r.status}</span><span>{r.topic}</span><small>{new Date(r._creationTime).toLocaleDateString()}</small>
+          </button>)}
+      </section>
+      {record ? <ConsultationDetail key={record._id} record={record} back={()=>select(null)}/> :
+        <div className="empty-detail">Select a consultation to read the client’s story and contact details.</div>}
+    </div>
+  </section>;
 }
 class InboxBoundary extends React.Component {
   state = { failed: false };
@@ -215,11 +146,12 @@ export default function App() {
           <img src="../assets/logo.png" alt="Ollennu & Associates" />
         </a>
         {isAuthenticated && (
-          <button className="outline" onClick={() => signOut()}>
+          <button className="ghost signout" onClick={() => signOut()}>
             Sign out
           </button>
         )}
       </header>
+      {isAuthenticated && <nav className="portal-nav" aria-label="Staff navigation"><a href="#consultations" aria-current="page">Consultations</a></nav>}
       <main className="portal-main">
         {isLoading ? (
           <p>Loading staff portal…</p>

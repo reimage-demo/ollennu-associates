@@ -83,13 +83,11 @@ if (intake) {
     const byEmail = preferredContact.value === "email";
     const byPhone = ["text", "phone"].includes(preferredContact.value);
     email.required = byEmail;
-    email.disabled = !byEmail;
-    email.closest("label").hidden = !byEmail;
     phone.required = byPhone;
-    phone.disabled = !byPhone;
-    phone.closest("label").hidden = !byPhone;
+    document.querySelector("#email-label").textContent =
+      byEmail ? "Email address (required)" : "Email address";
     document.querySelector("#phone-label").textContent =
-      preferredContact.value === "text" ? "Mobile number" : "Phone number";
+      preferredContact.value === "text" ? "Mobile number (required)" : byPhone ? "Phone number (required)" : "Phone number";
     phone.setCustomValidity(
       (phone.value && !/^[+0-9().\s-]+$/.test(phone.value)) ||
         (phone.value && phone.value.replace(/\D/g, "").length < 7)
@@ -113,6 +111,7 @@ if (intake) {
       summary.value.trim() ? "" : "Describe your situation in a few words.",
     );
     const active = contact.hidden ? story : contact;
+    if (active.querySelector('[type="submit"]').disabled) return;
     if (active === contact) updateContactFields();
     for (const control of active.querySelectorAll("input,select,textarea")) {
       if (!control.reportValidity()) return;
@@ -130,7 +129,6 @@ if (intake) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: "",
           ...Object.fromEntries(new FormData(intake)),
           token,
         }),

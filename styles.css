@@ -344,8 +344,39 @@ address {
 .slide blockquote p {
   margin: 0;
 }
-.slide blockquote p + p {
+.slide blockquote p + p,
+.review-continuation {
   margin-top: 0.8em;
+}
+.review-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 44px;
+  margin: -0.5rem 0 1rem;
+  padding: 0.45rem 1rem;
+  color: var(--navy);
+  background: var(--brand-gold);
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.review-toggle::after {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.review-toggle[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.review-toggle:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
 }
 .slide-controls {
   margin-top: 24px;

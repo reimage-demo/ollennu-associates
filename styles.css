@@ -8,7 +8,7 @@
   --link: #866010;
   --margin: 20px;
   --section-space: 4rem;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Geist", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
   font-size: 16px;
@@ -137,7 +137,7 @@ summary {
   background: var(--gold);
   color: #19231c;
   font:
-    650 0.9rem/1.2 "DM Sans",
+    650 0.9rem/1.2 "Geist",
     sans-serif;
   text-decoration: none;
   text-align: center;
@@ -192,17 +192,17 @@ h1,
 h2,
 h3,
 blockquote {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
+  font-family: "Geist", Arial, sans-serif;
+  font-weight: 580;
   margin: 0;
 }
 h1 {
-  font-size: clamp(3.5rem, 7.8vw, 7.5rem);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.15rem, 6.9vw, 6.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.052em;
   text-wrap: balance;
 }
-h1 em {
+h1 .accent {
   color: #efd399;
 }
 .hero p {
@@ -241,12 +241,12 @@ h1 em {
   gap: 10%;
 }
 h2 {
-  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+  font-size: clamp(1.95rem, 3.5vw, 3.4rem);
   line-height: 1.04;
   letter-spacing: -0.025em;
 }
 h3 {
-  font-size: clamp(1.65rem, 2.5vw, 2.6rem);
+  font-size: clamp(1.34rem, 2.1vw, 2rem);
   line-height: 1.12;
 }
 p,
@@ -263,7 +263,7 @@ address {
 }
 .visit h3 {
   font:
-    600 1.1rem "DM Sans",
+    600 1.1rem "Geist",
     sans-serif;
 }
 .visit dl {
@@ -326,7 +326,9 @@ address {
   color: var(--gold);
 }
 blockquote {
-  font-size: clamp(1.9rem, 3.1vw, 3.4rem);
+  font-weight: 440;
+  letter-spacing: -.025em;
+  font-size: clamp(1.45rem, 2.3vw, 2.55rem);
   line-height: 1.12;
   margin: 1.1rem 0 1.4rem;
 }
@@ -361,7 +363,7 @@ blockquote {
   border-bottom: 1px solid var(--line);
 }
 .intro h1 {
-  font-size: clamp(3.4rem, 7vw, 6.6rem);
+  font-size: clamp(2.05rem, 5.8vw, 5.55rem);
 }
 .intro p {
   font-size: 1.15rem;
@@ -438,7 +440,7 @@ form output {
 }
 .footer-grid h2 {
   font:
-    650 1.02rem "DM Sans",
+    650 1.02rem "Geist",
     sans-serif;
 }
 .footer-brand img {
@@ -503,7 +505,7 @@ body:has(#cookie-settings:not([hidden])) {
 html {
   scroll-padding-top: 90px;
 }
-@media (min-width: 761px) and (max-width: 1120px) {
+@media (min-width: 761px) and (max-width: 1220px) {
   .site-header.has-menu {
     flex-wrap: wrap;
     padding-block: 7px;

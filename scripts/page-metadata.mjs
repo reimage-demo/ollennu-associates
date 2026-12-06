@@ -21,11 +21,8 @@ export function addPageMetadata(html, file) {
   ).content;
   const home = file === "index.html";
   const guide = document.querySelector(".topic-guide");
-  const image = file === "about.html" ? "jeremiah.png" : "columns.jpg";
-  const imageAlt =
-    file === "about.html"
-      ? "Portrait of Attorney Jeremiah N. Ollennu"
-      : "Stone columns viewed from below";
+  const image = "jeremiah.png";
+  const imageAlt = "Portrait of Attorney Jeremiah N. Ollennu";
   const pageType =
     {
       "faq.html": "FAQPage",

@@ -1,4 +1,6 @@
 :root {
+  --font-sans: "Mulish", Arial, sans-serif;
+  letter-spacing: 0.018em;
   --ink: #172723;
   --pine: #172e29;
   --gold: #f2c247;
@@ -8,7 +10,7 @@
   --link: #866010;
   --margin: 20px;
   --section-space: 4rem;
-  font-family: "Geist", Arial, sans-serif;
+  font-family: var(--font-sans);
   color: var(--ink);
   background: var(--paper);
   font-size: 16px;
@@ -28,7 +30,9 @@ a:hover {
 }
 button,
 input,
-select {
+select,
+textarea {
+  letter-spacing: inherit;
   font: inherit;
 }
 button,
@@ -137,8 +141,7 @@ summary {
   background: var(--gold);
   color: #19231c;
   font:
-    650 0.9rem/1.2 "Geist",
-    sans-serif;
+    650 0.9rem/1.2 var(--font-sans);
   text-decoration: none;
   text-align: center;
 }
@@ -192,14 +195,14 @@ h1,
 h2,
 h3,
 blockquote {
-  font-family: "Geist", Arial, sans-serif;
-  font-weight: 580;
+  font-family: var(--font-sans);
+  font-weight: 560;
   margin: 0;
 }
 h1 {
   font-size: clamp(2.15rem, 6.9vw, 6.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.052em;
+  line-height: 1.1;
+  letter-spacing: 0.025em;
   text-wrap: balance;
 }
 h1 .accent {
@@ -242,8 +245,8 @@ h1 .accent {
 }
 h2 {
   font-size: clamp(1.95rem, 3.5vw, 3.4rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
 }
 h3 {
   font-size: clamp(1.34rem, 2.1vw, 2rem);
@@ -263,8 +266,7 @@ address {
 }
 .visit h3 {
   font:
-    600 1.1rem "Geist",
-    sans-serif;
+    600 1.1rem var(--font-sans);
 }
 .visit dl {
   margin: 10px 0 0;
@@ -327,7 +329,7 @@ address {
 }
 blockquote {
   font-weight: 440;
-  letter-spacing: -.025em;
+  letter-spacing: 0.014em;
   font-size: clamp(1.45rem, 2.3vw, 2.55rem);
   line-height: 1.12;
   margin: 1.1rem 0 1.4rem;
@@ -440,8 +442,7 @@ form output {
 }
 .footer-grid h2 {
   font:
-    650 1.02rem "Geist",
-    sans-serif;
+    650 1.02rem var(--font-sans);
 }
 .footer-brand img {
   width: 90px;

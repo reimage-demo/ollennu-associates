@@ -176,9 +176,9 @@ export function renderReviews(reviews) {
         ' out of 5 stars">' +
         "★".repeat(rating) +
         "☆".repeat(5 - rating) +
-        "</div>\n<blockquote>“" +
-        escapeHTML(r.quote) +
-        '”</blockquote>\n<a href="' +
+        "</div>\n<blockquote>" +
+        r.quote.split(/\n\s*\n/).map(paragraph => "<p>" + escapeHTML(paragraph) + "</p>").join("\n") +
+        '</blockquote>\n<a href="' +
         escapeHTML(r.url) +
         '">' +
         escapeHTML(r.author) +

@@ -1,0 +1,64 @@
+.portal-head {
+  background: #172e29;
+  padding: 16px max(20px, calc((100% - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+.portal-head img {
+  width: 130px;
+}
+.portal-main {
+  width: min(1120px, calc(100% - 36px));
+  margin: 48px auto;
+}
+.portal-main h1 {
+  font-size: clamp(3.2rem, 6vw, 5.8rem);
+}
+.signin {
+  max-width: 450px;
+  margin: 8vh auto;
+}
+.filters,
+.inbox {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+}
+.filters {
+  margin-block: 22px;
+}
+.record {
+  display: grid;
+  text-align: left;
+  gap: 5px;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #bfcdc4;
+  background: transparent;
+  padding: 16px;
+  font: inherit;
+}
+.record:hover,
+.record[aria-pressed="true"] {
+  background: #e1e9de;
+}
+.detail {
+  padding: 25px;
+  background: #e8ece3;
+  overflow-wrap: anywhere;
+}
+.detail h2 {
+  font-size: 2.5rem;
+}
+.record small {
+  color: #4d5e56;
+}
+@media (max-width: 640px) {
+  .filters,
+  .inbox {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

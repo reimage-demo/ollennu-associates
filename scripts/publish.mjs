@@ -1,0 +1,44 @@
+import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+const files = (await readdir(".")).filter(
+  (file) =>
+    /\.html$/.test(file) ||
+    [
+      "assets",
+      "styles.css",
+      "navigation.css",
+      "navigation.js",
+      "script.js",
+      "config.js",
+      "robots.txt",
+      "sitemap.xml",
+    ].includes(file),
+);
+await mkdir("dist/thank-you", { recursive: true });
+for (const file of files) await cp(file, "dist/" + file, { recursive: true });
+const homepage = await readFile("index.html", "utf8");
+const common = [
+  /<header class="site-header">[\s\S]*?<\/header>/,
+  /<footer class="site-footer">[\s\S]*?<\/footer>/,
+  /<aside\s+id="cookie-settings"[\s\S]*?<\/aside>/,
+];
+for (const file of files.filter(
+  (name) => name.endsWith(".html") && name !== "index.html",
+)) {
+  let page = await readFile(file, "utf8");
+  for (const pattern of common)
+    page = page.replace(pattern, () => homepage.match(pattern)[0]);
+  await writeFile("dist/" + file, page);
+}
+if (process.env.PUBLIC_API_URL)
+  await writeFile(
+    "dist/config.js",
+    "window.OLLENNU_API = " +
+      JSON.stringify(process.env.PUBLIC_API_URL) +
+      ";\n",
+  );
+const receipt = await readFile("dist/thank-you.html", "utf8");
+await writeFile(
+  "dist/thank-you/index.html",
+  receipt.replace("<head>", '<head><base href="../">'),
+);
+await writeFile("dist/.nojekyll", "");

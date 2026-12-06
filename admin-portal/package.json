@@ -1,0 +1,1 @@
+{"name":"ollennu-staff","private":true,"type":"module","scripts":{"build":"vite build --base=./ --outDir=../dist/admin"}}

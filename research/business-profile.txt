@@ -1,0 +1,36 @@
+Google Business Profile checked December 6, 2026
+Ollennu & Associates, LLC
+https://www.google.com/maps/search/?api=1&query=Ollennu%20%26%20Associates&query_place_id=ChIJETsaAS5S5okRnxLz5bmz3q8
+
+The Portland listing links to https://ollennuandassociates.com/ and gives (860) 218-2122. Google shows a 4.5 average across 45 reviews. Its hours say open 24 hours daily. Confirm appointment availability with the firm before using this as an office-hours promise. The listing gives two street lines, “262 Marlborough Street” and “15 North Main Street,” Portland, CT 06480. The firm's homepage embeds a map for 262 Marlborough Street, Portland, CT 06480. The map pin is at 41.569206, -72.6297036.
+
+Google categories are Divorce lawyer, Criminal justice attorney, and Family law attorney. The profile lists wheelchair-accessible parking and restroom and identifies the practice as LGBTQ+ friendly.
+
+Five short client excerpts in reviews.json were verified against reviews on this Portland profile. Each record links to its own public Google Maps review and preserves the contributor's display name. Dates are UTC publication dates. A separate Middletown listing uses another Place ID and review count.
+
+Service labels supplied by the Portland listing
+Child support litigation
+Alimony Modification
+Child Custody Matters
+Child Protection
+Child Support Enforcement
+Child Support Laws
+Co-Parenting
+Collaborative Divorce
+Debt Settlement
+Dissolution Of Marriage
+Divorce Agreement
+Divorce And Family Law
+Divorce Litigation
+Divorce Mediation
+Divorce Papers
+Family Court
+Family Law Matters
+Free Initial Consultation
+Legal Proceedings
+Legal Representation
+Mediation Sessions
+Parenting Plan
+Property Division Matters
+Simplify Divorce
+Spousal Support

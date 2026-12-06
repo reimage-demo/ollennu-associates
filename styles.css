@@ -683,3 +683,9 @@ textarea {
   border: 1px solid #85988c;
   border-radius: 3px;
 }
+@media (max-width: 760px) {
+  .actions > a {
+    white-space: nowrap;
+    padding-inline: 1rem;
+  }
+}

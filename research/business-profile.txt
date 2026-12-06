@@ -6,9 +6,9 @@ The Portland listing links to https://ollennuandassociates.com/ and gives (860) 
 
 Google categories are Divorce lawyer, Criminal justice attorney, and Family law attorney. The profile lists wheelchair-accessible parking and restroom and identifies the practice as LGBTQ+ friendly.
 
-Five short client excerpts in reviews.json were verified against reviews on this Portland profile. Each record links to its own public Google Maps review and preserves the contributor's display name. Dates are UTC publication dates. A separate Middletown listing uses another Place ID and review count.
+Five client reviews in reviews.json were verified against reviews on this Portland profile. Each record links to its own public Google Maps review and preserves the contributor's display name. Dates are UTC publication dates. A separate Middletown listing uses another Place ID and review count.
 
-Newest review check, December 6, 2026. On the public Portland Google Maps profile, selected Reviews, Sort, Newest. Google confirmed the sort and displayed O_ Jegede first, with five stars. The Google review record dates publication to November 27, 2026 UTC. The public view displayed eight reviews and requested sign-in to read the other 37. The five selected excerpts are ordered by publication date.
+Newest review check, December 6, 2026. On the public Portland Google Maps profile, selected Reviews, Sort, Newest. Google confirmed the sort and displayed O_ Jegede first, with five stars. The Google review record dates publication to November 27, 2026 UTC. The public view displayed eight reviews and requested sign-in to read the other 37. The five selected reviews are ordered by publication date.
 Individual review: https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pWelZIQXdRMlF0ZEdSVVRrcHpObXRTU1VWd09VRRAB!2m1!1s0x0:0xafdeb3b9e5f3129f!3m1!1s2@1:CAIQACodChtycF9oOjVzVHAwQ2QtdGRUTkpzNmtSSUVwOUE%7C%7C?hl=en-US
 
 Service labels supplied by the Portland listing

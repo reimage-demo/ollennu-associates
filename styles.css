@@ -725,3 +725,35 @@ textarea {
 .contact-choice input { width: 20px; height: 20px; min-height: 0; accent-color: var(--link); }
 .intake-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 #story-back { background: transparent; border: 0; min-height: 44px; color: var(--link); text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .intake-intro { padding-block: 24px 14px; }
+  .intake-intro h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); }
+  .intake-intro p { margin: .5rem 0 0; font-size: 1rem; }
+  .intake-layout { padding-block: 18px 36px; }
+  #intake h2 { font-size: 1.5rem; }
+  #intake #narrative-prompt { margin: .5rem 0; line-height: 1.5; }
+  #intake textarea { min-height: 8rem; height: 17dvh; }
+  #intake :is(textarea, input, select) { font-size: 1rem; }
+  #intake .button { width: 100%; min-height: 50px; }
+  .intake-actions { flex-direction: column; gap: 4px; }
+  #intake .contact-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.35fr;
+    gap: 6px;
+  }
+  .contact-choice legend { margin-bottom: .5rem; }
+  #intake .contact-choice label {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 4px;
+    margin: 0;
+    border: 1px solid #7486a9;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  #intake .contact-choice label:has(:checked) { background: #e7eeff; border-color: var(--link); }
+  .contact-choice input { flex: none; width: 16px; height: 16px; margin: 0; }
+}

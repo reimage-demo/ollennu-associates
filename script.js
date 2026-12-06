@@ -81,14 +81,15 @@ if (intake) {
 
   function updateContactFields() {
     const byEmail = preferredContact.value === "email";
+    const byPhone = ["text", "phone"].includes(preferredContact.value);
     email.required = byEmail;
-    phone.required = !!preferredContact.value && !byEmail;
-    document.querySelector("#email-label").textContent = byEmail
-      ? "Email address"
-      : "Email address (optional)";
-    document.querySelector("#phone-label").textContent = phone.required
-      ? "Phone number"
-      : "Phone number (optional)";
+    email.disabled = !byEmail;
+    email.closest("label").hidden = !byEmail;
+    phone.required = byPhone;
+    phone.disabled = !byPhone;
+    phone.closest("label").hidden = !byPhone;
+    document.querySelector("#phone-label").textContent =
+      preferredContact.value === "text" ? "Mobile number" : "Phone number";
     phone.setCustomValidity(
       (phone.value && !/^[+0-9().\s-]+$/.test(phone.value)) ||
         (phone.value && phone.value.replace(/\D/g, "").length < 7)
@@ -129,6 +130,7 @@ if (intake) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          email: "",
           ...Object.fromEntries(new FormData(intake)),
           token,
         }),

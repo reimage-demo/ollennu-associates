@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { rm, cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 const files = (await readdir(".")).filter(
   (file) =>
@@ -43,3 +44,16 @@ await writeFile(
   receipt.replace("<head>", '<head><base href="../">'),
 );
 await writeFile("dist/.nojekyll", "");
+
+// Version shared styles and scripts so upgrades appear on repeat visits.
+const resources = new Map();
+for (const name of ["assets/fonts.css", "styles.css", "navigation.css", "navigation.js", "config.js", "script.js"]) {
+  const bytes = await readFile("dist/" + name);
+  resources.set(name, createHash("sha256").update(bytes).digest("hex").slice(0, 12));
+}
+for (const page of [...files.filter(name => name.endsWith(".html")), "thank-you/index.html"]) {
+  const file = "dist/" + page;
+  let markup = await readFile(file, "utf8");
+  for (const [name, version] of resources) markup = markup.replaceAll('"'+name+'"','"'+name+'?v='+version+'"');
+  await writeFile(file, markup);
+}

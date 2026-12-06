@@ -1,4 +1,37 @@
 const slides = [...document.querySelectorAll(".slide")];
+slides.forEach((slide, index) => {
+  const quote = slide.querySelector("blockquote");
+  const paragraphs = [...quote.querySelectorAll("p")];
+  if (paragraphs.length <= 2) return;
+
+  const continuation = document.createElement("div");
+  continuation.id = "review-continuation-" + (index + 1);
+  continuation.className = "review-continuation";
+  continuation.hidden = true;
+  continuation.append(...paragraphs.slice(2));
+  quote.append(continuation);
+
+  const ellipsis = document.createElement("span");
+  ellipsis.textContent = " …";
+  ellipsis.setAttribute("aria-hidden", "true");
+  paragraphs[1].append(ellipsis);
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "review-toggle";
+  toggle.textContent = "Read full review";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", continuation.id);
+  quote.after(toggle);
+  toggle.addEventListener("click", () => {
+    const expanding = continuation.hidden;
+    continuation.hidden = !expanding;
+    ellipsis.hidden = expanding;
+    toggle.setAttribute("aria-expanded", String(expanding));
+    toggle.textContent = expanding ? "Show less" : "Read full review";
+  });
+});
+
 let current = 0;
 for (const control of document.querySelectorAll("[data-step]")) {
   control.onclick = () => {

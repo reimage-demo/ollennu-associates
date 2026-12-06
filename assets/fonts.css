@@ -1,7 +1,7 @@
 @font-face {
-  font-family: "Mulish";
-  src: url("./mulish-latin.woff2") format("woff2");
-  font-weight: 200 1000;
+  font-family: "Bricolage Grotesque";
+  src: url("./bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }

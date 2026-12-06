@@ -1,5 +1,5 @@
 :root {
-  --font-sans: "Bricolage Grotesque", Arial, sans-serif;
+  --font-sans: "Open Sans", Arial, sans-serif;
   letter-spacing: 0.018em;
   --ink: var(--navy);
   --navy: #111f45;
@@ -201,11 +201,11 @@ h2,
 h3,
 blockquote {
   font-family: var(--font-sans);
-  font-weight: 760;
+  font-weight: 700;
   margin: 0;
 }
 h1 {
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.2rem, 6.9vw, 6.4rem);
   line-height: 1.1;
   letter-spacing: 0.025em;

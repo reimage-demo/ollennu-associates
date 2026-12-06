@@ -1,3 +1,4 @@
+import { addPageMetadata, renderReviews } from "./page-metadata.mjs";
 import { createHash } from "node:crypto";
 import { rm, cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 const files = (await readdir(".")).filter(
@@ -30,6 +31,15 @@ for (const file of files.filter(
   for (const pattern of common)
     page = page.replace(pattern, () => homepage.match(pattern)[0]);
   await writeFile("dist/" + file, page);
+}
+const reviews = JSON.parse(await readFile("research/reviews.json", "utf8"));
+for (const file of files.filter(name => name.endsWith(".html"))) {
+  const path = "dist/" + file;
+  let markup = await readFile(path, "utf8");
+  if (file === "index.html") {
+    markup = markup.replace(/<article class="slide"[\s\S]*?(?=<div class="slide-controls">)/, () => renderReviews(reviews) + "\n");
+  }
+  await writeFile(path, addPageMetadata(markup, file));
 }
 if (process.env.PUBLIC_API_URL)
   await writeFile(

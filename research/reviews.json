@@ -1,29 +1,5 @@
 [
   {
-    "author": "Yvonne Joseph",
-    "quote": "Throughout the process, Jeremiah was always accessible and responsive, keeping me informed at every stage.",
-    "rating": 5,
-    "date": "2024-09-10",
-    "source": "Google",
-    "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSUNIdjVxeXdBRRAB!2m1!1s0x0:0xafdeb3b9e5f3129f!3m1!1s2@1:CIHM0ogKEICAgICHv5qywAE%7C%7C?hl=en-US"
-  },
-  {
-    "author": "Carla",
-    "quote": "He thoroughly explained my options while listening to my concerns with patience and understanding.",
-    "rating": 5,
-    "date": "2024-04-02",
-    "source": "Google",
-    "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUNENV8yVmZREAE!2m1!1s0x0:0xafdeb3b9e5f3129f!3m1!1s2@1:CIHM0ogKEICAgICD5_2VfQ%7C%7C?hl=en-US"
-  },
-  {
-    "author": "keldon toussaint",
-    "quote": "Jeremiah navigated every complication with professionalism and skill, always keeping my best interests at heart.",
-    "rating": 5,
-    "date": "2025-06-05",
-    "source": "Google",
-    "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJU29yTk9BcXRLQjd3RRAB!2m1!1s0x0:0xafdeb3b9e5f3129f!3m1!1s2@1:CIHM0ogKEISorNOAqtKB7wE%7C%7C?hl=en-US"
-  },
-  {
     "author": "O_ Jegede",
     "quote": "His candor, patience, and ability to bring clarity to complex situations were invaluable.",
     "rating": 5,
@@ -38,5 +14,29 @@
     "date": "2025-07-11",
     "source": "Google",
     "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21GRlFXVlphSHBsUXpCS1dUVnJNWE5TWVd0M04zYxAB!2m1!1s0x0:0xafdeb3b9e5f3129f!3m1!1s2@1:CAIQACodChtycF9oOmFFQWVZaHplQzBKWTVrMXNSYWt3N3c%7C%7C?hl=en-US"
+  },
+  {
+    "author": "keldon toussaint",
+    "quote": "Jeremiah navigated every complication with professionalism and skill, always keeping my best interests at heart.",
+    "rating": 5,
+    "date": "2025-06-05",
+    "source": "Google",
+    "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJU29yTk9BcXRLQjd3RRAB!2m1!1s0x0:0xafdeb3b9e5f3129f!3m1!1s2@1:CIHM0ogKEISorNOAqtKB7wE%7C%7C?hl=en-US"
+  },
+  {
+    "author": "Yvonne Joseph",
+    "quote": "Throughout the process, Jeremiah was always accessible and responsive, keeping me informed at every stage.",
+    "rating": 5,
+    "date": "2024-09-10",
+    "source": "Google",
+    "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSUNIdjVxeXdBRRAB!2m1!1s0x0:0xafdeb3b9e5f3129f!3m1!1s2@1:CIHM0ogKEICAgICHv5qywAE%7C%7C?hl=en-US"
+  },
+  {
+    "author": "Carla",
+    "quote": "He thoroughly explained my options while listening to my concerns with patience and understanding.",
+    "rating": 5,
+    "date": "2024-04-02",
+    "source": "Google",
+    "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUNENV8yVmZREAE!2m1!1s0x0:0xafdeb3b9e5f3129f!3m1!1s2@1:CIHM0ogKEICAgICD5_2VfQ%7C%7C?hl=en-US"
   }
 ]

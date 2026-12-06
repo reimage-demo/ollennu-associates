@@ -3,10 +3,11 @@
   letter-spacing: 0.018em;
   --ink: #131f42;
   --navy: #111f45;
-  --action-bg: #284cca;
-  --action-ink: white;
-  --action-hover: #203fae;
-  --action-pressed: #193381;
+  --brand-gold: #f2c540;
+  --action-bg: var(--brand-gold);
+  --action-ink: var(--navy);
+  --action-hover: #e8b837;
+  --action-pressed: #dfab2d;
   --paper: #ffffff;
   --muted: #465575;
   --line: #c7d3e8;
@@ -132,7 +133,7 @@ summary {
 .site-header > .profile-links {
   margin-left: auto;
 }
-.site-header, .navigation-dialog, .hero, #cookie-settings {
+#cookie-settings {
   --action-bg: white;
   --action-ink: #18388f;
   --action-hover: #e4edff;
@@ -209,7 +210,7 @@ h1 {
   text-wrap: balance;
 }
 h1 .accent {
-  color: #ffffff;
+  color: var(--brand-gold);
 }
 .hero p {
   max-width: 525px;
@@ -328,7 +329,7 @@ address {
 }
 .stars {
   letter-spacing: 0.14em;
-  color: #c8dcff;
+  color: var(--brand-gold);
 }
 blockquote {
   font-weight: 610;
@@ -558,8 +559,8 @@ html {
     padding-block: 48px 40px;
   }
   .menu-content .mobile-action:is(:hover, :active) {
-    background: #c5ef43;
-    color: #131f42;
+    background: var(--action-hover);
+    color: var(--action-ink);
   }
   .menu-content .primary-nav .mobile-action {
     margin-top: clamp(16px, 4.5dvh, 40px);

@@ -10,6 +10,7 @@ export default defineSchema({
     topic: v.string(),
     phone: v.optional(v.string()),
     summary: v.optional(v.string()),
+    preferredContact: v.optional(v.union(v.literal("email"), v.literal("text"), v.literal("phone"))),
     status: v.string(),
   }).index("by_token", ["token"]),
 });

@@ -15,6 +15,7 @@ export const submit = internalMutation({
     topic: v.string(),
     phone: v.optional(v.string()),
     summary: v.optional(v.string()),
+    preferredContact: v.optional(v.union(v.literal("email"), v.literal("text"), v.literal("phone"))),
   },
   handler: async (ctx, input) => {
     const prior = await ctx.db

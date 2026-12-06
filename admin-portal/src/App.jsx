@@ -131,7 +131,20 @@ function Inbox() {
             <p>
               {record.topic}
               <br />
-              <a href={"mailto:" + record.email}>{record.email}</a>
+              {record.preferredContact && (
+                <>
+                  <strong>Preferred contact</strong> ·{" "}
+                  {
+                    { email: "Email", text: "Text", phone: "Phone call" }[
+                      record.preferredContact
+                    ]
+                  }
+                  <br />
+                </>
+              )}
+              {record.email && (
+                <a href={"mailto:" + record.email}>{record.email}</a>
+              )}
               {record.phone && (
                 <>
                   <br />

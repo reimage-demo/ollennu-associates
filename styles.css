@@ -850,7 +850,19 @@ textarea {
   .hero .actions { flex-direction: column; gap: .5rem; }
   .hero .actions .outline { border-color: transparent; }
 }
+.intake-intro {
+  padding-block: clamp(26px, 3.25vw, 48px) clamp(20px, 2.2vw, 32px);
+  text-align: center;
+}
+.intake-intro h1 { font-size: clamp(1.54rem, 4.35vw, 4.16rem); }
+.intake-intro h2 { margin: .65rem 0 .25rem; font-size: 1.125rem; }
+.intake-intro p { margin: 0 auto; font-size: 1rem; line-height: 1.45; }
+.intake-layout { grid-template-columns: minmax(0, 42rem); justify-content: center; }
+#intake .step-count, #intake h2 { text-align: center; }
 .step-count { margin: 0 0 .35rem; color: var(--muted); font-weight: 650; }
+@media (min-width: 761px) {
+  #story-step > button[type="submit"] { margin-block-start: 1.5rem; }
+}
 #intake h2 { scroll-margin-block-start: 1rem; }
 .contact-choice { border: 0; padding: 0; margin: 1rem 0; }
 .contact-choice legend { font-weight: 650; }
@@ -860,9 +872,10 @@ textarea {
 #story-back { background: transparent; border: 0; min-height: 44px; color: var(--link); text-decoration: underline; }
 
 @media (max-width: 760px) {
-  .intake-intro { padding-block: 24px 14px; }
-  .intake-intro h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); }
-  .intake-intro p { margin: .5rem 0 0; font-size: 1rem; }
+  .intake-intro { padding-block: 12px; }
+  .intake-intro h1 { font-size: clamp(1.425rem, 4.5vw, 1.875rem); }
+  .intake-intro h2 { margin-top: .375rem; font-size: 1rem; }
+  .intake-intro p { font-size: .9375rem; }
   .intake-layout { padding-block: 18px 36px; }
   #intake h2 { font-size: 1.5rem; }
   #intake #narrative-prompt { margin: .5rem 0; line-height: 1.5; }

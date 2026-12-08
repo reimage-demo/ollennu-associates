@@ -858,13 +858,16 @@ textarea {
   .hero-byline .location { font-size: .9375rem; }
   .hero .actions .outline { border-color: transparent; }
 }
-.intake-intro {
-  padding-block: clamp(26px, 3.25vw, 48px) clamp(20px, 2.2vw, 32px);
+.compact-intro {
+  min-block-size: clamp(10.625rem, calc(5.5rem + 10.3vw), 15.125rem);
+  align-content: center;
+  padding-block: 1rem;
   text-align: center;
 }
-.intake-intro h1 { font-size: clamp(1.54rem, 4.35vw, 4.16rem); }
-.intake-intro h2 { margin: .875rem 0 .375rem; font-size: 1.125rem; }
-.intake-intro p { margin: 0 auto; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+.compact-intro h1 { font-size: clamp(1.54rem, 4.35vw, 4.16rem); }
+.compact-intro h2 { margin: .875rem 0 .375rem; font-size: 1.125rem; }
+.compact-intro h1 + p { margin-top: .875rem; }
+.compact-intro p { margin: 0 auto; color: var(--muted); font-size: 1rem; line-height: 1.45; }
 .intake-layout { grid-template-columns: minmax(0, 42rem); justify-content: center; }
 #intake h2 { margin-bottom: .375rem; text-align: center; }
 .story-hint {
@@ -905,10 +908,10 @@ textarea {
 #story-back { background: transparent; border: 0; min-height: 44px; color: var(--link); text-decoration: underline; }
 
 @media (max-width: 760px) {
-  .intake-intro { padding-block: 12px; }
-  .intake-intro h1 { font-size: clamp(1.425rem, 4.5vw, 1.875rem); }
-  .intake-intro h2 { margin-top: .375rem; font-size: 1rem; }
-  .intake-intro p { font-size: .9375rem; }
+  .compact-intro { min-block-size: 8.25rem; padding-block: 12px; }
+  .compact-intro h1 { font-size: clamp(1.425rem, 4.5vw, 1.875rem); }
+  .compact-intro h2 { margin-top: .375rem; font-size: 1rem; }
+  .compact-intro p { font-size: .9375rem; }
   .intake-layout { padding-block: 18px 36px; }
   #intake h2 { font-size: 1.5rem; }
   #intake #narrative-prompt { margin: .5rem 0; line-height: 1.5; }
@@ -957,3 +960,10 @@ textarea {
 #voice-input:focus-visible::after { display: block; }
 @media (hover: hover) { #voice-input:hover::after { display: block; } }
 #voice-status { color: var(--muted); font-size: .9rem; margin: .35rem 0; }
+
+@media (max-width: 32rem) {
+  .compact-intro { min-block-size: 9.125rem; }
+}
+@media (max-width: 21rem) {
+  .compact-intro { min-block-size: 10.5rem; }
+}

@@ -858,9 +858,21 @@ textarea {
 .intake-intro h2 { margin: .65rem 0 .25rem; font-size: 1.125rem; }
 .intake-intro p { margin: 0 auto; font-size: 1rem; line-height: 1.45; }
 .intake-layout { grid-template-columns: minmax(0, 42rem); justify-content: center; }
-#intake .step-count, #intake h2 { text-align: center; }
-.step-count { margin: 0 0 .35rem; color: var(--muted); font-weight: 650; }
+#intake h2 { margin-bottom: .375rem; text-align: center; }
+.intake-progress {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.intake-progress span {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.intake-progress .current { width: 30px; background: var(--navy); }
 @media (min-width: 761px) {
+  .intake-layout { padding-block-start: 0; }
   #story-step > button[type="submit"] { margin-block-start: 1.5rem; }
 }
 #intake h2 { scroll-margin-block-start: 1rem; }

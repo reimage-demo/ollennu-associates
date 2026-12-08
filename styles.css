@@ -907,6 +907,7 @@ textarea {
   #intake textarea { min-height: 8rem; height: 17dvh; }
   #intake :is(textarea, input, select) { font-size: 1rem; }
   #intake .button { width: 100%; min-height: 50px; }
+  #story-step > button[type="submit"] { margin-block-start: 1.25rem; }
   .intake-actions { flex-direction: column; gap: 4px; }
   #intake .contact-choice {
     display: grid;

@@ -18,10 +18,10 @@
     />
     <link rel="stylesheet" href="assets/fonts.css?v=c450a7236d87" />
     <link rel="stylesheet" href="navigation.css?v=e01500a83137" />
-    <link rel="stylesheet" href="styles.css?v=ee65ec9109f2" />
+    <link rel="stylesheet" href="styles.css?v=6070ed886487" />
     <script defer src="navigation.js?v=3bcec6dcfeaa"></script>
     <script defer src="config.js?v=a3c1596b3dfd"></script>
-    <script defer src="script.js?v=0c84b8401fe7"></script>
+    <script defer src="script.js?v=b332f6b9abc1"></script>
     <script type="module" src="assets/voice-input.js"></script>
   <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
@@ -65,6 +65,7 @@
         ><a href="index.html#reviews">Testimonials</a><a href="faq.html">FAQ</a
         ><a href="contact.html">Contact</a
         ><a href="about.html#interviews">The Right Attorney</a
+        ><a href="admin.html">Staff login</a
         ><a class="button mobile-action" href="consultation.html"
           >Tell us about your case</a
         >
@@ -92,11 +93,15 @@
             <div class="intake-progress" role="img" aria-label="Step 1 of 2">
               <span class="current"></span><span></span>
             </div>
-            <p id="narrative-prompt">
-              What has been happening, and what outcome are you hoping for?
+            <div id="narrative-prompt">
+              <ul>
+                <li>What has been happening to you?</li>
+                <li>What outcome are you hoping for?</li>
+                <li>Why does this matter to you?</li>
+              </ul>
               <span class="story-hint">A brief overview is enough. Save documents, identifying details about children
               and account numbers for a private conversation with the firm.</span>
-            </p>
+            </div>
             <div class="story-label"><label for="narrative">Describe your situation</label>
               <button type="button" id="voice-input" hidden aria-label="Voice to text" aria-controls="narrative" data-tip="Voice to text">
                 <svg class="mic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4m-4 0h8"/></svg><span class="stop-mark" aria-hidden="true"></span>
@@ -115,6 +120,8 @@
             <div class="topic-field"><select id="topic" name="topic" required>
                 <option value="">Select a topic</option>
                 <option>Divorce or separation</option>
+                <option>Divorce mediation</option>
+                <option>Personal injury</option>
                 <option>Custody or parenting time</option>
                 <option>Child support</option>
                 <option>Alimony</option>
@@ -151,9 +158,9 @@
                 required
             /></label>
             <label
-              ><span id="email-label">Email address</span
+              ><span>Email address (required for your confirmation)</span
               ><input
-                type="email"
+                type="email" required
                 name="email"
                 autocomplete="email"
                 maxlength="254"
@@ -209,9 +216,6 @@
               <li><a href="divorce-mediation.html">Divorce mediation</a></li><li><a href="child-custody.html">Child custody &amp; parenting plans</a></li><li><a href="child-support-alimony.html">Child support &amp; alimony</a></li>
               <li><a href="services.html#injury">Personal injury</a></li>
               <li><a href="services.html#property">Real estate</a></li>
-              <li>
-                <a href="services.html#estate">Wills, trusts & probate</a>
-              </li>
             </ul>
           </section>
           <section>

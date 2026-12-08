@@ -847,7 +847,7 @@ textarea {
 
 
 #intake label[for="narrative"] { margin-bottom: .3rem; }
-.narrative-prompt { margin: 0 0 .65rem; }
+#narrative-prompt ul { margin: 0 0 .65rem; padding-left: 1.35rem; }
 #narrative-limit { display: block; color: var(--muted); }
 @media (max-width: 760px) {
   .hero h1 { font-size: clamp(1.9rem, 5.95vw, 5.52rem); }

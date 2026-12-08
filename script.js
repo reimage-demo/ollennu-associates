@@ -199,18 +199,14 @@ if (intake) {
   const contact = document.querySelector("#contact-step");
   const back = document.querySelector("#story-back");
   const status = intake.querySelector("output");
-  const { summary, email, phone, preferredContact } = intake.elements;
+  const { summary, phone, preferredContact } = intake.elements;
   setupTopicPicker(intake);
   intake.noValidate = true;
   intake.hidden = false;
 
   function updateContactFields() {
-    const byEmail = preferredContact.value === "email";
     const byPhone = ["text", "phone"].includes(preferredContact.value);
-    email.required = byEmail;
     phone.required = byPhone;
-    document.querySelector("#email-label").textContent =
-      byEmail ? "Email address (required)" : "Email address";
     document.querySelector("#phone-label").textContent =
       preferredContact.value === "text" ? "Mobile number (required)" : byPhone ? "Phone number (required)" : "Phone number";
     phone.setCustomValidity(

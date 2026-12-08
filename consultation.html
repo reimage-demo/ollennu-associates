@@ -74,8 +74,10 @@
         >
         <form id="intake" method="post" hidden>
           <section id="story-step" aria-labelledby="story-heading">
-            <p class="step-count">Step 1 of 2</p>
             <h2 id="story-heading" tabindex="-1">Your story</h2>
+            <div class="intake-progress" role="img" aria-label="Step 1 of 2">
+              <span class="current"></span><span></span>
+            </div>
             <p id="narrative-prompt">
               What has been happening, and what outcome are you hoping for?
               A brief overview is enough. Save documents, identifying details about children
@@ -123,8 +125,10 @@
             </button>
           </section>
           <section id="contact-step" hidden aria-labelledby="contact-heading">
-            <p class="step-count">Step 2 of 2</p>
             <h2 id="contact-heading" tabindex="-1">Contact information</h2>
+            <div class="intake-progress" role="img" aria-label="Step 2 of 2">
+              <span></span><span class="current"></span>
+            </div>
             <label
               >Full name<input
                 name="name"

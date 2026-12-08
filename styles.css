@@ -110,7 +110,7 @@ summary {
 }
 .site-header .mark,
 .menu-heading .mark {
-  width: 112px;
+  width: 200px;
 }
 .mark img {
   width: 100%;
@@ -660,7 +660,7 @@ html {
   }
   .site-header .mark,
   .menu-heading .mark {
-    width: 78px;
+    width: clamp(140px, 45vw, 180px);
   }
   .site-header .mark img,
   .menu-heading .mark img {

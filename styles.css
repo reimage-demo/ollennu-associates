@@ -194,7 +194,7 @@ summary {
   overflow: hidden;
 }
 .hero-content {
-  padding: clamp(48px, 6vw, 92px) 20px clamp(42px, 5.4vw, 80px);
+  padding: clamp(36px, 4.5vw, 69px) 20px clamp(32px, 4.05vw, 60px);
 }
 h1,
 h2,
@@ -211,14 +211,17 @@ h1 {
   letter-spacing: 0.025em;
   text-wrap: balance;
 }
+.hero h1 {
+  font-size: clamp(1.65rem, 5.175vw, 4.8rem);
+}
 h1 .accent {
   color: var(--brand-gold);
 }
 .hero p {
-  max-width: 525px;
-  margin: 22px auto;
+  max-width: 415px;
+  margin: 16px auto;
   color: #ffffff;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-size: clamp(.875rem, 1.1vw, 1rem);
   line-height: 1.55;
 }
 .actions,
@@ -228,6 +231,12 @@ h1 .accent {
   align-items: center;
   justify-content: center;
   gap: 12px;
+}
+.hero .actions { gap: 9px; }
+.hero .actions a {
+  min-height: 36px;
+  padding: .5rem 1.125rem;
+  font-size: .8125rem;
 }
 .location {
   display: inline-block;
@@ -675,7 +684,7 @@ html {
     margin-left: 0;
   }
   .hero-content {
-    padding-block: 48px 40px;
+    padding-block: 32px 24px;
   }
   .menu-content .mobile-action:is(:hover, :active) {
     background: var(--action-hover);
@@ -710,7 +719,7 @@ html {
     flex-wrap: wrap;
   }
   .hero p {
-    max-width: 420px;
+    max-width: 340px;
   }
   .site-header.has-menu .primary-nav {
     position: static;
@@ -768,7 +777,7 @@ html {
     gap: 8px;
   }
   .hero-content {
-    padding-block: 32px;
+    padding-block: 22px;
   }
   .location {
     margin-top: 15px;
@@ -816,17 +825,18 @@ textarea {
 .hero-byline {
   display: grid;
   justify-items: center;
-  gap: 8px;
-  margin: 24px auto 0;
+  gap: 6px;
+  font-size: .875rem;
+  margin: 18px auto 0;
   text-align: center;
 }
 .hero-byline img {
-  width: 54px;
-  height: 54px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
 }
 .hero-byline strong, .hero-byline .location { display: block; }
-.hero-byline .location { margin: 2px 0 0; }
+.hero-byline .location { margin: 2px 0 0; font-size: .8125rem; }
 .intro h1, .practice-list h3, .visit h2, .portal-main h1 { color: var(--navy); }
 .button, .choices button { font-weight: 750; }
 .visit { border-radius: 12px; }

@@ -205,10 +205,10 @@ if (intake) {
   intake.hidden = false;
 
   function updateContactFields() {
-    const byPhone = ["text", "phone"].includes(preferredContact.value);
+    const byPhone = preferredContact.value === "phone";
     phone.required = byPhone;
     document.querySelector("#phone-label").textContent =
-      preferredContact.value === "text" ? "Mobile number (required)" : byPhone ? "Phone number (required)" : "Phone number";
+      byPhone ? "Phone number (required)" : "Phone number";
     phone.setCustomValidity(
       (phone.value && !/^[+0-9().\s-]+$/.test(phone.value)) ||
         (phone.value && phone.value.replace(/\D/g, "").length < 7)

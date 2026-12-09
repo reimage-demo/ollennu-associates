@@ -922,7 +922,7 @@ textarea {
   .intake-actions { flex-direction: column; gap: 4px; }
   #intake .contact-choice {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.35fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 6px;
   }
   .contact-choice legend { margin-bottom: .5rem; }
